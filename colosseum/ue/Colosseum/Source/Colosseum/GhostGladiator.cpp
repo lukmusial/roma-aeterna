@@ -684,8 +684,25 @@ void AGhostGladiator::SetLook(AColosseumArena::EKind Kind, int32 Seed)
 	if (Kind == AColosseumArena::EKind::Retiarius && HeadHair.IsEmpty())
 	{
 		// the one bare head: cropped hair, beard growth and brows as strands
+#if PLATFORM_WASM
+		// The web's mobile renderer draws no strands: the same hair as one opaque mesh (tools/web_hair.sh), in the same
+		// space, on the same bone. Only the web cooks it (tools/web_package.sh, -COOKDIR).
+		if (UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Web/Hair/SM_WebGladiator_Hair.SM_WebGladiator_Hair"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		{
+			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+			C->SetStaticMesh(Mesh);
+			C->SetupAttachment(RootComponent);
+			C->SetUsingAbsoluteLocation(true);
+			C->SetUsingAbsoluteRotation(true);
+			C->SetUsingAbsoluteScale(true);
+			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			C->RegisterComponent();
+			HeadHair.Add(C);
+		}
+#else
 		AddHeadHair(TEXT("/Game/Runtime/Gladiators/Look/GR_Glad_Hair.GR_Glad_Hair"), 0.024f);
 		AddHeadHair(TEXT("/Game/Runtime/Gladiators/Look/GR_Glad_Brows.GR_Glad_Brows"), 0.013f);
+#endif
 	}
 
 	// a solid body in the sun: it casts and takes shadows, and is in the ray-traced scene; nothing of the ghost's

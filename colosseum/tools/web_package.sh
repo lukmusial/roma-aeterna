@@ -76,7 +76,11 @@ PY
 # SK_Gladiator, whose eye and teeth slots then cook empty) get the same at run time (GhostGladiator.cpp, PLATFORM_WASM).
 # The Past map refers to the grooms, which the 5.9 cooker reports as missing content, an error by default; for the web
 # cook it is a warning (CookContentMissingSeverity) and the references are empty in the web build.
-export WEB_COOKER_ARGS="-ini:Engine:[/Script/Engine.PhysicsSettings]:DefaultShapeComplexity=CTF_UseSimpleAsComplex \
+# The figures' mesh hair (tools/web_hair.sh) is cooked for the web only: the maps refer to the emperor's and the guards', the
+# net fighter's is loaded by name when the game runs (GhostGladiator.cpp).
+WEB_HAIR="$ROOT/colosseum/ue/Colosseum/Content/Web/Hair"
+if [ -d "$WEB_HAIR" ]; then WEB_HAIR_ARG="-COOKDIR=$WEB_HAIR"; else WEB_HAIR_ARG=""; echo "web_package: no $WEB_HAIR (tools/web_hair.sh): the net fighter has no hair"; fi
+export WEB_COOKER_ARGS="$WEB_HAIR_ARG -ini:Engine:[/Script/Engine.PhysicsSettings]:DefaultShapeComplexity=CTF_UseSimpleAsComplex \
 -NeverCookListFile=$NEVERCOOK \
 -NEVERCOOKDIR=/MetaHumanCoreTech+/MetaHumanCharacter/Lookdev_UHM/Eye+/MetaHumanCharacter/Lookdev_UHM/Teeth+/MetaHumanCharacter/Optional/Grooms+/Game/Emperor/Grooms+/Game/Guards/Grooms+/InterchangeAssets/Utilities \
 -ini:Editor:[CookSettings]:CookContentMissingSeverity=Warning \

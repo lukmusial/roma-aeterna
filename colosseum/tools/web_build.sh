@@ -11,6 +11,8 @@
 #             clouds_options.py). Only after a change of the shared map or that sky: it is not in the default steps.
 #   settings  the web's per-platform texture and LOD settings on the Mac's assets (ue/build.sh web; ue/scripts/web_prep.py)
 #   phys      the gladiators' recordings and the crowd's seats in the web's compact form (tools/web_phys.py)
+#   hair      the figures' hair, beards and crests as meshes in place of the grooms, which the web does not draw (tools/web_hair.sh).
+#             After a change of the figures or their grooms, before arch: not in the default steps
 #   arch      /Game/Web/Maps/Past and Ruin with their lighter meshes and collision, the figures' web copies and the still
 #             fountain (ue/scripts/web_arch.py, which calls web_fountain.py). Needs the reach floods in assets/reach
 #             (tools/walk_tests.sh <out> --keep-reach); unchanged meshes come from its cache (dist/web/arch_cache)
@@ -25,7 +27,7 @@ STEPS=${1:-settings,phys,arch}
 LOCK=${COLOSSEUM_LOCK:-$HOME/dev/monuments-work/mono/colosseum.lock}
 LOGS="$ROOT/colosseum/dist/web/logs"; mkdir -p "$LOGS"
 for s in ${STEPS//,/ }; do
-    case $s in sky|settings|phys|arch|package) ;; *) echo "web_build: no step $s (sky, settings, phys, arch, package)"; exit 2 ;; esac
+    case $s in sky|settings|phys|hair|arch|package) ;; *) echo "web_build: no step $s (sky, settings, phys, hair, arch, package)"; exit 2 ;; esac
 done
 has() { case ",$STEPS," in *",$1,"*) return 0 ;; esac; return 1; }
 if has package; then OUT=${2:?usage: web_build.sh <steps with package> <output folder> [Development|Shipping] [arguments]}; fi
@@ -48,6 +50,10 @@ if has phys; then
     echo "web_build: phys"
     python3 "$ROOT/colosseum/tools/web_phys.py" > "$LOGS/web_phys.log" 2>&1 || { tail -5 "$LOGS/web_phys.log"; fail "phys, see $LOGS/web_phys.log"; }
     tail -3 "$LOGS/web_phys.log"
+fi
+if has hair; then
+    echo "web_build: hair"
+    "$ROOT/colosseum/tools/web_hair.sh" || fail hair
 fi
 if has arch; then
     echo "web_build: arch, log $LOGS/web_arch.log"

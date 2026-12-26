@@ -1569,6 +1569,11 @@ def convert(state):
         FAR[k] = min(FAR.get(k, 1e12), d)
     if WEB_FIGURES:
         log("%s: %d figure meshes and groom bindings on web copies" % (web_map, swap_figures()))
+        if not WEB_GROOMS:
+            import sys
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import web_hair   # meshes in place of the grooms (tools/web_hair.sh makes them)
+            log("%s: %d figures with mesh hair" % (web_map, web_hair.dress(actors_sub)))
     n = restore_collision(switches)
     if n:
         log("%s: %d more collision switches put back after the swaps" % (web_map, n))
