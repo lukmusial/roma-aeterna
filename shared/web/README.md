@@ -151,6 +151,8 @@ Pages takes at most 1 GB; the site is about 500 MB. Test it first as Pages serve
 - `touch`: the controls on phones and tablets (`?touch=1` shows them anywhere)
 - `phone-resolution`: both games on Android drawn on the whole canvas, the Colosseum at 75 % of it (`?sharp=0`: half the canvas,
   for a slow phone; `?sharp=1`: the whole canvas on any touch screen)
+- `phone-sound`: the Colosseum's loudness evened out on touch screens, so the crowd is heard from the entrance passage on
+  (`?loudness=0`: the game's own mix)
 - `phone-tests`: links for finding a fault on a phone out of reach: `?stats=1` (frames a second, the GPU), `?try=<name>[,<name>]`
   (one thing drawn another way; the names are in the script, the game reads them as `-MonumentsCVars=`)
 - `safari-indirect-draws`: without it Safari stops the Colosseum once the crowd is in view
